@@ -67,7 +67,7 @@ For each strategy, regime, and moving average type, both TS and XS portfolios ar
 For each asset $i$ and time $t$, the time-series signal is defined as the normalized difference between the short- and long-window SMAs (i.e. z-score),
 
 $$
-z_{i,t} = \frac{\operatorname{SMA}_{i,t}^{(t_s)} - \operatorname{SMA}_{i,t}^{(t_l)}}{\sigma_{i,t}^{(t_l)}}
+z_{i,t} = \frac{\mathrm{SMA}_{i,t}^{(t_s)} - \mathrm{SMA}_{i,t}^{(t_l)}}{\sigma_{i,t}^{(t_l)}}
 $$
 
 where $\sigma_{i,t}^{(t_l)}$ is the rolling standard deviation of asset $i$'s price over the long window $t_l$.
@@ -85,7 +85,7 @@ which forms the final trading signal used when determining portfolio weights. Mo
 For each asset $i$ and time $t$, the cross-sectional signal is defined as,
 
 $$
-s_{i,t} = \frac{\operatorname{SMA}_{i,t}^{(t_s)}}{\operatorname{SMA}_{i,t}^{(t_l)}} - 1
+s_{i,t} = \frac{\mathrm{SMA}_{i,t}^{(t_s)}}{\mathrm{SMA}_{i,t}^{(t_l)}} - 1
 $$
 
 This forms a signal that is scale-invariant with respect to price. Afterward, the signals are ranked across assets, demeaned, and normalized to achieve a dollar-neutral and fully invested portfolio.
@@ -95,7 +95,7 @@ This forms a signal that is scale-invariant with respect to price. Afterward, th
 The exponential moving average is defined as,
 
 $$
-\operatorname{EMA}_{t}^{(t)} = \alpha P_t + \left(1-\alpha \right)\operatorname{EMA}_{t-1}^{(t)}
+\mathrm{EMA}_{t}^{(t)} = \alpha P_t + \left(1-\alpha \right)\mathrm{EMA}_{t-1}^{(t)}
 $$
 
 where the smoothing factor $\alpha$ is defined as,
@@ -111,7 +111,7 @@ for a given EMA.
 The TS EMA signal follows the same structure as the TS SMA signal,
 
 $$
-z_{i,t} = \frac{\operatorname{EMA}_{i,t}^{(t_s)} - \operatorname{EMA}_{i,t}^{(t_l)}}{\sigma_{i,t}^{(t_l)}}
+z_{i,t} = \frac{\mathrm{EMA}_{i,t}^{(t_s)} - \mathrm{EMA}_{i,t}^{(t_l)}}{\sigma_{i,t}^{(t_l)}}
 $$
 
 where $\sigma_{i,t}^{(t_l)}$ is the rolling standard deviation of asset $i$'s price over the long window $t_l$.
@@ -129,7 +129,7 @@ which forms the final trading signal used when determining portfolio weights. Mo
 The XS EMA signal follows the same structure as the XS SMA signal,
 
 $$
-s_{i,t} = \frac{\operatorname{EMA}_{i,t}^{(t_s)}}{\operatorname{EMA}_{i,t}^{(t_l)}} - 1
+s_{i,t} = \frac{\mathrm{EMA}_{i,t}^{(t_s)}}{\mathrm{EMA}_{i,t}^{(t_l)}} - 1
 $$
 
 This forms a signal that is scale-invariant with respect to price. Afterward, the signals are ranked across assets, demeaned, and normalized to achieve a dollar-neutral and fully invested portfolio.
